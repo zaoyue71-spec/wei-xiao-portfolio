@@ -1,0 +1,6 @@
+/.superpowers/
+/docs/superpowers/
+/node_modules/
+/.publish-git/
+/.env
+/.env.*

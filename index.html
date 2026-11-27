@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="魏晓的 UI/UX 与视觉设计作品集，2025—2026。" />
+    <title>魏晓 — 设计作品整理 2025–2026</title>
+    <script>
+      document.documentElement.classList.add('js');
+      const returnParams = new URLSearchParams(window.location.search);
+      const returnedFromProject = returnParams.get('fromProject') === '1';
+      const navigationEntry = performance.getEntriesByType('navigation')[0];
+      const returnedThroughHistory = navigationEntry?.type === 'back_forward';
+      if (returnedFromProject) {
+        returnParams.delete('fromProject');
+        const cleanQuery = returnParams.toString();
+        try {
+          history.replaceState(history.state, '', `${location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${location.hash}`);
+        } catch {}
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (!returnedFromProject && !returnedThroughHistory) {
+          document.documentElement.classList.add('intro-pending');
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./assets/fold-text.js" defer></script>
+    <script src="./assets/jelly-cards.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body data-theme="dark">
+    <a class="skip-link" href="#main">跳转到主要内容</a>
+    <div class="intro-loader" id="intro-loader" role="status" aria-label="页面载入中">
+      <div class="intro-loader__cover" aria-hidden="true"></div>
+      <button class="intro-loader__skip" id="intro-skip" type="button">跳过动画</button>
+    </div>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="#top" aria-label="早月设计，回到首页">早月设计</a>
+        <nav class="site-header__nav" aria-label="主导航">
+          <a class="site-header__link is-active" href="#top" data-primary-nav-link aria-current="location">首页</a>
+          <a class="site-header__link" href="#about" data-primary-nav-link>自我介绍</a>
+          <a class="site-header__link" href="#works" data-primary-nav-link>项目</a>
+        </nav>
+        <a class="site-header__cta" href="#contact-details">
+          <span>联系我</span>
+          <span class="site-header__arrow" aria-hidden="true">
+            <img src="./assets/footer-arrow.svg" alt="" width="42" height="42" />
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="section-rail" aria-label="页面导航">
+      <a class="section-rail__link is-active" href="#top" data-section-link aria-label="01 首页" aria-current="location">
+        <span>01</span><i aria-hidden="true"></i>
+      </a>
+      <a class="section-rail__link" href="#interlude" data-section-link aria-label="02 创作理念">
+        <span>02</span><i aria-hidden="true"></i>
+      </a>
+      <a class="section-rail__link" href="#about" data-section-link aria-label="03 关于我">
+        <span>03</span><i aria-hidden="true"></i>
+      </a>
+      <a class="section-rail__link" href="#works" data-section-link aria-label="04 作品目录">
+        <span>04</span><i aria-hidden="true"></i>
+      </a>
+      <a class="section-rail__link" href="#contact" data-section-link aria-label="05 联系方式">
+        <span>05</span><i aria-hidden="true"></i>
+      </a>
+    </nav>
+
+    <main id="main">
+      <section class="hero design-panel" id="top" data-theme="dark" aria-labelledby="hero-title">
+        <div class="hero__media" aria-hidden="true">
+          <video muted loop playsinline preload="metadata" poster="./assets/hero-layer-a.png" tabindex="-1" disablepictureinpicture>
+            <source src="./assets/hero-background-8k.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__edge-shade" aria-hidden="true"></div>
+        <div class="hero__content">
+          <p class="hero__year reveal" data-reveal>「2025~2026 」</p>
+          <div class="hero__heading reveal" data-reveal data-reveal-delay="90">
+            <h1 id="hero-title">
+              <img src="./assets/hero-title-animated.svg" alt="设计作品整理" width="1072" height="140" />
+            </h1>
+          </div>
+          <p class="hero__intro reveal" data-reveal data-reveal-delay="180">
+            This is my collection of works. If you are interested, please contact me at<br class="desktop-only" />
+            <a href="mailto:19909783581@163.com">199-0978-3581@163.com</a>
+          </p>
+          <a class="hero__phone reveal" data-reveal data-reveal-delay="270" href="tel:19909783581">
+            <span>（ 电话</span><span class="hero__phone-dot" aria-hidden="true"></span><span>19909783581 ）</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="canvas-gutter canvas-gutter--hero-transition" data-theme="light" aria-hidden="true"></div>
+
+      <section class="interlude design-panel" id="interlude" data-theme="light" aria-label="Welcome to Creative, Personal Independent Site">
+        <svg class="interlude__type reveal" data-reveal viewBox="0 0 1920 1080" role="img" aria-labelledby="interlude-title interlude-description">
+            <title id="interlude-title">Welcome to Creative. Personal Independent Site.</title>
+            <desc id="interlude-description">沿弧线环绕角色图像排布的作品集章节标题。</desc>
+            <defs>
+              <path id="welcome-curve" d="M110 405.5 C110 255.0024 493.4681 133 966.5 133 C1439.5319 133 1823 255.0024 1823 405.5" />
+              <path id="personal-curve" d="M166 326.5 C166 603.4708 524.6199 828 967 828 C1409.3801 828 1768 603.4708 1768 326.5" />
+              <path id="independent-curve" d="M166 613.5 C166 800 524.6199 951 967 951 C1409.3801 951 1768 800 1768 613.5" />
+            </defs>
+            <text class="interlude__arc interlude__arc--welcome"><textPath href="#welcome-curve" startOffset="50%" text-anchor="middle">WELCOME TO CREATIVE</textPath></text>
+            <text class="interlude__arc interlude__arc--personal"><textPath href="#personal-curve" startOffset="50%" text-anchor="middle">PERSONAL</textPath></text>
+            <text class="interlude__arc interlude__arc--independent"><textPath href="#independent-curve" startOffset="50%" text-anchor="middle">INDEPENDENT SITE</textPath></text>
+        </svg>
+        <video class="interlude__mascot reveal" data-reveal autoplay muted loop playsinline preload="auto" poster="./assets/divider-mascot.png" role="img" aria-label="动态白发角色 IP">
+          <source src="./assets/interlude-ip.mp4" type="video/mp4" />
+        </video>
+      </section>
+
+      <div class="canvas-gutter canvas-gutter--interlude" data-theme="light" aria-hidden="true"></div>
+
+      <section class="about design-panel" id="about" data-theme="dark" aria-labelledby="about-title">
+        <div class="about__portrait reveal" data-reveal aria-label="魏晓的个人照片">
+          <div class="about__scene" data-about-scene>
+            <div class="about__slider" data-about-slider role="slider" tabindex="0" aria-label="沿铁杆左右拖动照片卡片" aria-orientation="horizontal" aria-valuemin="-24" aria-valuemax="9" aria-valuenow="0">
+              <div class="about__hanging-group" data-about-hanging-group>
+                <img class="about__hanger-link" data-about-drag-target src="./assets/about-hanger-link.png" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" />
+                <img class="about__hanging-card" data-about-drag-target src="./assets/about-portrait-card.png" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" />
+                <img class="about__hanger-lower-detail" data-about-drag-target src="./assets/about-hanger-lower-detail.png" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" />
+              </div>
+              <img class="about__rail" src="./assets/about-rail.png" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" />
+              <div class="about__hanger-top-overlay" aria-hidden="true">
+                <img class="about__hanger-upper-detail" data-about-drag-target src="./assets/about-hanger-upper-detail.png" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about__copy">
+          <h2 class="about__title reveal" data-reveal id="about-title">你好，我叫<span>魏晓</span></h2>
+          <p class="about__bio reveal" data-reveal data-reveal-delay="90">
+            1年UI/UX与视觉设计经验，具备从需求理解、方案设计到落地交付的完整执行能力。<strong>负责过海外SaaS C端改版、公司自研SaaS系统、参与海报及物料设计、品牌运营与演示视觉。以Figma和ChatGPT为主要设计工具，熟悉Claude、Midjourneyp、PS,了解Codex等AI 工具</strong>，并能将其用于需求梳理、竞品与场景分析、信息架构、交互流程、视觉风格探索、组件整理、提升方案探索与执行效率。传统平面工具作为辅助，保障多端视觉一致性与高还原交付;部分项目助力体验或营销效果提升约10%。目标方向:AI+UI/UX设计。
+          </p>
+
+          <ul class="about__skills reveal" data-reveal data-reveal-delay="180" aria-label="设计能力">
+            <li class="about__skill-card" data-skill-card><img src="./assets/about-spark.png" alt="" loading="lazy" /><span>全链路设计</span></li>
+            <li class="about__skill-card" data-skill-card><img src="./assets/about-spark.png" alt="" loading="lazy" /><span>懂用户体验逻辑</span></li>
+            <li class="about__skill-card" data-skill-card><img src="./assets/about-spark.png" alt="" loading="lazy" /><span>AIGC视觉创意产出</span></li>
+          </ul>
+
+          <div class="about__experience reveal" data-reveal data-reveal-delay="270">
+            <h3><img src="./assets/about-bullet.svg" alt="" />浮世绘文化有限公司-UI设计师</h3>
+            <p>
+              B 端产品从 0-1 设计，多端视觉还原度 95%，助力研发效率提升 30%和联动产品、研发、业务团队推进，<strong>需求落地周期缩短 20%，业务方满意度达 92%，</strong>针对现有 APP 用户体验痛点，进行界面视觉与交互流程迭代。通过数据分析与用户访谈，优化核心功能模块界面布局、色彩体系及交互动效，同时统一品牌视觉风格。迭代后<strong>用户满意度提升 22%</strong>和功能<strong>点击率提升 15%</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="canvas-gutter canvas-gutter--about" data-theme="light" aria-hidden="true"></div>
+
+      <section class="works" id="works" data-theme="light" aria-labelledby="works-title">
+        <div class="works__canvas">
+          <div class="works__grid" aria-hidden="true">
+            <img class="works__grid-line works__grid-line--vertical works__grid-line--vertical-1" src="./assets/works-grid-vertical.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--vertical works__grid-line--vertical-2" src="./assets/works-grid-vertical.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--vertical works__grid-line--vertical-3" src="./assets/works-grid-vertical.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--vertical works__grid-line--vertical-4" src="./assets/works-grid-vertical.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--vertical works__grid-line--vertical-5" src="./assets/works-grid-vertical.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--vertical works__grid-line--vertical-6" src="./assets/works-grid-vertical.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--vertical-last" src="./assets/works-grid-vertical-last.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-1" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-2" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-3" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-4" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-5" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-6" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-7" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-8" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-9" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-10" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-11" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-12" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+            <img class="works__grid-line works__grid-line--horizontal works__grid-line--horizontal-13" src="./assets/works-grid-horizontal.svg" alt="" draggable="false" />
+          </div>
+          <img class="works__connectors" src="./assets/works-connectors-2046.svg" alt="" aria-hidden="true" draggable="false" />
+
+          <a class="project-card project-card--01 reveal" data-reveal href="./project-detail.html" data-hang-pivot-x="0.325" data-hang-pivot-y="0.155" aria-label="查看 01 Utility Apps 完整项目详情">
+            <span class="project-card__frame project-card__frame--01" aria-hidden="true">
+              <img class="project-card__art" src="./assets/project-card-2046-01-transparent.png" width="2557" height="2816" alt="" loading="lazy" decoding="async" draggable="false" />
+            </span>
+          </a>
+
+          <a class="project-card project-card--02 reveal" data-reveal data-reveal-delay="80" href="./project-detail-02.html" data-hang-pivot-x="0.6638" data-hang-pivot-y="0.2440" aria-label="查看 02 Shopping Apps 完整项目详情">
+            <span class="project-card__frame project-card__frame--02" aria-hidden="true">
+              <img class="project-card__art" src="./assets/project-card-2046-02-transparent.png" width="2782" height="3147" alt="" loading="lazy" decoding="async" draggable="false" />
+            </span>
+          </a>
+
+          <a class="project-card project-card--03 reveal" data-reveal data-reveal-delay="160" href="./project-detail-03.html" data-hang-pivot-x="0.4284" data-hang-pivot-y="0.1229" aria-label="查看 03 Utility Tools PC 完整项目详情">
+            <span class="project-card__frame project-card__frame--03" aria-hidden="true">
+              <img class="project-card__art" src="./assets/project-card-2046-03-transparent.png" width="2087" height="2617" alt="" loading="lazy" decoding="async" draggable="false" />
+            </span>
+          </a>
+
+          <a class="project-card project-card--04 reveal" data-reveal data-reveal-delay="240" href="./project-detail-04.html" data-hang-pivot-x="0.6338" data-hang-pivot-y="0.1948" aria-label="查看 04 PC Module Design 完整项目详情">
+            <span class="project-card__frame project-card__frame--04" aria-hidden="true">
+              <img class="project-card__art" src="./assets/project-card-2046-04-transparent.png" width="2471" height="3036" alt="" loading="lazy" decoding="async" draggable="false" />
+            </span>
+          </a>
+
+          <h2 class="works__title reveal" data-reveal id="works-title">作品展示</h2>
+          <p class="works__description reveal" data-reveal data-reveal-delay="80">
+            这是我的核心作品矩阵，<strong>包含了从移动端到PC端，从海外C端工具到国内B端各方面的设计。</strong>
+          </p>
+        </div>
+      </section>
+
+      <div class="canvas-gutter canvas-gutter--works" data-theme="light" aria-hidden="true"></div>
+
+      <section class="contact" id="contact" data-theme="dark" aria-labelledby="contact-title">
+        <div class="contact__panel">
+          <div class="contact__left">
+            <h2 class="contact__other reveal" data-reveal>其余小作品</h2>
+            <p class="contact__subtitle reveal" data-reveal data-reveal-delay="90">The remaining works are exhibited here.</p>
+            <button class="contact__cta reveal" type="button" data-coming-soon data-reveal data-reveal-delay="180" aria-haspopup="dialog" aria-controls="coming-soon-dialog">
+              <span>去了解</span>
+            </button>
+          </div>
+
+          <div class="contact__gallery" aria-label="其他视觉作品">
+            <button class="contact__poster contact__poster--one reveal" type="button" data-reveal data-poster="./assets/footer-poster-01.png" aria-label="放大查看视觉平面设计作品">
+              <img src="./assets/footer-poster-01.png" alt="视觉平面设计作品：雾山与营地帐篷" loading="lazy" />
+            </button>
+            <button class="contact__poster contact__poster--two reveal" type="button" data-reveal data-reveal-delay="90" data-poster="./assets/footer-poster-02.png" aria-label="放大查看露营画册作品">
+              <img src="./assets/footer-poster-02.png" alt="露营画册作品：海边冲浪与 Alone in the forest" loading="lazy" />
+            </button>
+          </div>
+
+          <h2 class="contact__thanks reveal" data-reveal id="contact-title">感谢您的观看</h2>
+
+          <div class="contact__details reveal" data-reveal id="contact-details">
+            <p>期望能与大家一并肩作战，面对设计保持热爱，持续钻研新方法，对我的网站有更有趣的建议和指导，欢迎来电</p>
+            <p><span>微信：</span><a href="tel:19909783581">19909783581</a></p>
+            <p><span>邮箱：</span><a href="mailto:19909783581@163.com">19909783581@163.com</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+      <button class="project-dialog__close" type="button" aria-label="关闭项目详情">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+      </button>
+      <div class="project-dialog__layout">
+        <div class="project-dialog__media"><img id="dialog-image" src="" alt="" /></div>
+        <div class="project-dialog__copy">
+          <p class="project-dialog__eyebrow" id="dialog-number">01</p>
+          <h2 id="dialog-title">Utility Apps</h2>
+          <p id="dialog-category">APP设计</p>
+          <a href="#works" class="project-dialog__back">返回作品目录 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="poster-dialog" id="poster-dialog" aria-label="作品预览">
+      <button class="project-dialog__close" type="button" aria-label="关闭作品预览">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+      </button>
+      <img id="poster-image" src="" alt="" />
+    </dialog>
+
+    <dialog class="notice-dialog" id="coming-soon-dialog" aria-labelledby="coming-soon-title">
+      <button class="project-dialog__close" type="button" aria-label="关闭提示">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
+      </button>
+      <div class="notice-dialog__content">
+        <p class="notice-dialog__eyebrow">MORE WORKS</p>
+        <h2 id="coming-soon-title">暂未上传</h2>
+        <p>其余作品正在整理，敬请期待。</p>
+      </div>
+    </dialog>
+  </body>
+</html>
