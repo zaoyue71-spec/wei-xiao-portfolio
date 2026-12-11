@@ -16,14 +16,30 @@ prefersReducedMotion.addEventListener?.("change", syncHeroVideoMotionPreference)
 
 function syncInterludeMascotMotionPreference() {
   if (!(interludeMascotVideo instanceof HTMLVideoElement)) return;
-  if (prefersReducedMotion.matches) {
+  if (prefersReducedMotion.matches || !interludeMascotNearViewport || document.hidden) {
     interludeMascotVideo.pause();
     return;
   }
   interludeMascotVideo.play().catch(() => {});
 }
-syncInterludeMascotMotionPreference();
+let interludeMascotNearViewport = false;
+if (interludeMascotVideo instanceof HTMLVideoElement) {
+  if ("IntersectionObserver" in window) {
+    const interludeMascotObserver = new IntersectionObserver(
+      (entries) => {
+        interludeMascotNearViewport = entries.some((entry) => entry.isIntersecting);
+        syncInterludeMascotMotionPreference();
+      },
+      { rootMargin: "120px 0px" },
+    );
+    interludeMascotObserver.observe(interludeMascotVideo);
+  } else {
+    interludeMascotNearViewport = true;
+    syncInterludeMascotMotionPreference();
+  }
+}
 prefersReducedMotion.addEventListener?.("change", syncInterludeMascotMotionPreference);
+document.addEventListener("visibilitychange", syncInterludeMascotMotionPreference);
 
 // Reveal the homepage through a single expanding opening in the white intro cover.
 const introLoader = document.querySelector("#intro-loader");

@@ -26,6 +26,7 @@
       }
     </script>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="preload" as="image" href="./assets/hero-poster.jpg" fetchpriority="high" />
     <script src="./assets/fold-text.js" defer></script>
     <script src="./assets/jelly-cards.js" defer></script>
     <script src="./app.js" defer></script>
@@ -75,7 +76,7 @@
     <main id="main">
       <section class="hero design-panel" id="top" data-theme="dark" aria-labelledby="hero-title">
         <div class="hero__media" aria-hidden="true">
-          <video muted loop playsinline preload="metadata" poster="./assets/hero-layer-a.png" tabindex="-1" disablepictureinpicture>
+          <video muted loop playsinline preload="none" poster="./assets/hero-poster.jpg" tabindex="-1" disablepictureinpicture>
             <source src="./assets/hero-background-8k.mp4" type="video/mp4" />
           </video>
         </div>
@@ -113,7 +114,7 @@
             <text class="interlude__arc interlude__arc--personal"><textPath href="#personal-curve" startOffset="50%" text-anchor="middle">PERSONAL</textPath></text>
             <text class="interlude__arc interlude__arc--independent"><textPath href="#independent-curve" startOffset="50%" text-anchor="middle">INDEPENDENT SITE</textPath></text>
         </svg>
-        <video class="interlude__mascot reveal" data-reveal autoplay muted loop playsinline preload="auto" poster="./assets/divider-mascot.png" role="img" aria-label="动态白发角色 IP">
+        <video class="interlude__mascot reveal" data-reveal muted loop playsinline preload="none" poster="./assets/divider-mascot-poster.jpg" role="img" aria-label="动态白发角色 IP">
           <source src="./assets/interlude-ip.mp4" type="video/mp4" />
         </video>
       </section>
