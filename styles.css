@@ -747,8 +747,7 @@ body[data-theme="light"] .site-header,
   color: var(--orange);
 }
 
-.about__bio,
-.about__experience p {
+.about__bio {
   margin: 0;
   color: #fafafa;
   font-family: var(--font-harmony);
@@ -756,6 +755,30 @@ body[data-theme="light"] .site-header,
   line-height: 1.8;
   text-align: justify;
   text-wrap: pretty;
+}
+
+.about__experience {
+  display: grid;
+  gap: 1.875vw;
+  padding-top: 25px;
+}
+
+.about__experience-list {
+  margin: 0;
+  padding: 0;
+  color: #fafafa;
+  font-family: var(--font-harmony);
+  font-size: clamp(13px, 1.25vw, 24px);
+  line-height: 0;
+  list-style: none;
+  text-align: justify;
+  text-wrap: pretty;
+}
+
+.about__experience-list li {
+  margin-inline-start: 1.875vw;
+  line-height: 1.6;
+  list-style: disc;
 }
 
 .about__bio strong {
@@ -808,29 +831,6 @@ body[data-theme="light"] .site-header,
   left: -0.5vw;
   width: 2.25vw;
   max-width: none;
-}
-
-.about__experience h3 {
-  display: flex;
-  align-items: center;
-  gap: 1.1vw;
-  margin: 0 0 0.85em;
-  color: #fff;
-  font-family: var(--font-harmony);
-  font-size: clamp(17px, 1.666667vw, 32px);
-  font-weight: 700;
-  line-height: normal;
-}
-
-.about__experience h3 img {
-  width: 0.52vw;
-  min-width: 7px;
-  height: auto;
-}
-
-.about__experience p {
-  padding-left: 1.2vw;
-  line-height: 1.6;
 }
 
 .interlude {
@@ -1521,7 +1521,7 @@ body[data-theme="light"] .site-header,
   }
 
   .about__bio,
-  .about__experience p {
+  .about__experience-list {
     font-size: 1.25vw;
   }
 
@@ -1748,10 +1748,23 @@ body[data-theme="light"] .site-header,
   }
 
   .about__bio,
-  .about__experience p {
+  .about__experience-list {
     font-size: 14px;
     line-height: 1.8;
     text-align: left;
+  }
+
+  .about__experience {
+    gap: 14px;
+  }
+
+  .about__experience-list {
+    line-height: 0;
+  }
+
+  .about__experience-list li {
+    margin-inline-start: 18px;
+    line-height: 1.6;
   }
 
   .about__skills {
@@ -1770,20 +1783,6 @@ body[data-theme="light"] .site-header,
     top: -10px;
     left: -5px;
     width: 28px;
-  }
-
-  .about__experience h3 {
-    gap: 12px;
-    margin-bottom: 10px;
-    font-size: 17px;
-  }
-
-  .about__experience h3 img {
-    width: 8px;
-  }
-
-  .about__experience p {
-    padding-left: 18px;
   }
 
   .interlude {
